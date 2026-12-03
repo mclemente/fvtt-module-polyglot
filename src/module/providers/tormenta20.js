@@ -70,7 +70,6 @@ export default class tormenta20LanguageProvider extends LanguageProvider {
 				rng: languagesSetting[key]?.rng ?? "default",
 			};
 		});
-
 		this.languages = langs;
 	}
 
@@ -86,7 +85,6 @@ export default class tormenta20LanguageProvider extends LanguageProvider {
 		let knownLanguages = new Set();
 		let literateLanguages = new Set();
 		for (let lang of actor.system.tracos.idiomas.value) knownLanguages.add(lang);
-
 		return [knownLanguages, literateLanguages];
 	}
 }
