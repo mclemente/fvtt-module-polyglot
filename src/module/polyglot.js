@@ -15,11 +15,15 @@ export class Polyglot {
 		this.CustomFontSizes = game.settings.get("polyglot", "CustomFontSizes");
 		CONFIG.fontDefinitions = foundry.utils.mergeObject(CONFIG.fontDefinitions, this.FONTS);
 		this.settings = Object.fromEntries(
-			["RuneRegex", "allowOOC", "checkbox", "enableChatFeatures", "runifyGM"]
+			["RuneRegex", "allowOOC", "checkbox", "display-translated", "enableChatFeatures", "hideTranslation", "runifyGM"]
 				.map((key) => [key, game.settings.get("polyglot", key)])
 		);
 		Object.defineProperty(this.settings, "runeRegex", { get: () => this.settings.RuneRegex });
+		Object.defineProperty(this.settings, "displayTranslated", { get: () => this.settings["display-translated"] });
 	}
+
+	/** @type {String} */
+	#actorId;
 
 	api = {
 		registerModule: this.#registerModule,
@@ -37,6 +41,14 @@ export class Polyglot {
 
 	/** @type {TomSelect} */
 	tomSelect;
+
+	get actorId() {
+		return this.#actorId ?? game.user.character?.id;
+	}
+
+	set actorId(id) {
+		this.#actorId = id;
+	}
 
 	get chatElement() {
 		return ui.sidebar.popouts.chat?.element || ui.chat.element;
@@ -85,29 +97,40 @@ export class Polyglot {
 	/**
 	 * Updates the chat messages.
 	 * It has a delay because switching tokens could cause a controlToken(false) then controlToken(true) very fast.
+	 * @param {Actor} actor
+	 * @param {Boolean} controlled
 	 */
-	updateChatMessages() {
+	updateChatMessages(actor, controlled = true) {
 		if (this.refreshTimeout) clearTimeout(this.refreshTimeout);
-		this.refreshTimeout = setTimeout(this.updateChatMessagesDelayed.bind(this), 500);
+		this.refreshTimeout = setTimeout(this.updateChatMessagesDelayed.bind(this, actor, controlled), 50);
 	}
 
 	/**
 	 * Updates the last 100 messages. Loop in reverse so most recent messages get refreshed first.
+	 * @param {Actor} actor
+	 * @param {Boolean} controlled
+	 * @returns {void}
 	 */
-	updateChatMessagesDelayed() {
+	updateChatMessagesDelayed(actor, controlled) {
 		this.refreshTimeout = null;
-		const messages = game.messages.contents
+		const ID = actor?.token?.id ?? actor?.id;
+
+		if (!controlled) {
+			this.actorId = null;
+			if (this.actorId === ID) return;
+		} else if (this.actorId !== ID) {
+			this.actorId = ID;
+		} else return;
+
+		const { IC, OOC } = CONST.CHAT_MESSAGE_STYLES;
+		const wasAtBottom = ui.chat.isAtBottom;
+		game.messages.contents
 			.slice(-CONFIG.ChatMessage.batchSize)
-			.filter((m) => m.visible)
-			.map((m) => game.messages.get(m.id));
-		for (const message of messages) {
-			if (
-				message.style === CONST.CHAT_MESSAGE_STYLES.IC
-				|| (message.style === CONST.CHAT_MESSAGE_STYLES.OOC && message.getFlag("polyglot", "language"))
-			) {
-				ui.chat.updateMessage(message);
-			}
-		}
+			.filter((m) => m.visible && (m.style === IC || (m.style === OOC && m.getFlag("polyglot", "language"))))
+			.map((m) =>
+				Polyglot.renderChatMessageHTML.call(this, m, document.querySelector(`[data-message-id="${m.id}"]`))
+			);
+		if (wasAtBottom) ui.chat.scrollBottom();
 	}
 
 	getUserLanguages(actors = []) {
@@ -516,7 +539,7 @@ export class Polyglot {
 		const li = $(event.currentTarget).parents(".message");
 		const message = Messages.instance.get(li.data("messageId"));
 		message.polyglot_force = !message.polyglot_force;
-		ui.chat.updateMessage(message);
+		Polyglot.renderChatMessageHTML.call(this, message, document.querySelector(`[data-message-id="${message.id}"]`));
 	}
 
 	/**
@@ -768,13 +791,18 @@ export class Polyglot {
 	static updateActor(actor, data, options, userId) {
 		if (actor.hasPlayerOwner && actor.testUserPermission(game.user, "OWNER")) {
 			this.updateUserLanguages();
-			if (this.settings.enableChatFeatures) this.updateChatMessages();
+			if (this.settings.enableChatFeatures) this.updateChatMessages(actor);
 		}
 	}
 
-	static controlToken() {
+	/**
+	 *
+	 * @param {Token} token
+	 * @param {Boolean} controlled
+	 */
+	static controlToken(token, controlled) {
 		this.updateUserLanguages();
-		if (this.settings.enableChatFeatures) this.updateChatMessages();
+		if (this.settings.enableChatFeatures) this.updateChatMessages(token.actor, controlled);
 	}
 
 	/**
@@ -828,30 +856,26 @@ export class Polyglot {
 	 *
 	 * @var {Boolean} known				Determines if the actor actually knows the language, rather than being affected by Comprehend Languages or Tongues
 	 */
-	static async renderChatMessageHTML(message, html, data) {
+	static renderChatMessageHTML(message, html, data = {}) {
 		const lang = message.getFlag("polyglot", "language");
 		if (!lang || !message.visible) return;
 
 		if (this.provider.requiresReady && !game.ready) {
-			Hooks.once("polyglot.languageProvider.ready", async () => {
-				await Polyglot.renderChatMessageHTML.call(this, message, html, data);
+			Hooks.once("polyglot.languageProvider.ready", () => {
+				Polyglot.renderChatMessageHTML.call(this, message, html, data);
 			});
 			return;
 		}
-		// Skip for inline rolls
 		if (!this.knownLanguages.size) this.updateUserLanguages();
-		const metadata = html.querySelector(".message-metadata");
 		const language = this.provider.languages?.[lang]?.label || lang;
 		const known = this.isLanguageKnown(lang);
 		const understood = this.isLanguageUnderstood(lang);
-		const isGM = game.user.isGM;
-		const runifyGM = this.settings.runifyGM;
-		const displayTranslated = game.settings.get("polyglot", "display-translated");
-		const hideTranslation = game.settings.get("polyglot", "hideTranslation");
+		const { character, isGM } = game.user;
+		const { displayTranslated, hideTranslation, runifyGM } = this.settings;
 		if (isGM && !runifyGM) message.polyglot_unknown = false;
 		else {
 			message.polyglot_unknown =
-				!this._isTruespeech(lang) && !known && (game.user.character || isGM ? !understood : true);
+				!this._isTruespeech(lang) && !known && (character || isGM ? !understood : true);
 		}
 		const forceTranslation = message.polyglot_force || !message.polyglot_unknown;
 		const messageContent = html.querySelector(".message-content");
@@ -897,6 +921,7 @@ export class Polyglot {
 				button.dataset.tooltipDirection = "LEFT";
 			}
 
+			const metadata = html.querySelector(".message-metadata");
 			const existing = metadata.querySelector(".polyglot-message-language");
 			if (existing) metadata.removeChild(existing);
 
