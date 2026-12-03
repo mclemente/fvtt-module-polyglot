@@ -22,6 +22,9 @@ export class Polyglot {
 		Object.defineProperty(this.settings, "displayTranslated", { get: () => this.settings["display-translated"] });
 	}
 
+	/** @type {String} */
+	#actorId;
+
 	api = {
 		registerModule: this.#registerModule,
 		registerSystem: this.#registerSystem
@@ -38,6 +41,14 @@ export class Polyglot {
 
 	/** @type {TomSelect} */
 	tomSelect;
+
+	get actorId() {
+		return this.#actorId ?? game.user.character?.id;
+	}
+
+	set actorId(id) {
+		this.#actorId = id;
+	}
 
 	get chatElement() {
 		return ui.sidebar.popouts.chat?.element || ui.chat.element;
@@ -86,29 +97,36 @@ export class Polyglot {
 	/**
 	 * Updates the chat messages.
 	 * It has a delay because switching tokens could cause a controlToken(false) then controlToken(true) very fast.
+	 * @param {Actor} actor
+	 * @param {Boolean} controlled
 	 */
-	updateChatMessages() {
+	updateChatMessages(actor, controlled = true) {
 		if (this.refreshTimeout) clearTimeout(this.refreshTimeout);
-		this.refreshTimeout = setTimeout(this.updateChatMessagesDelayed.bind(this), 500);
+		this.refreshTimeout = setTimeout(this.updateChatMessagesDelayed.bind(this, actor, controlled), 50);
 	}
 
 	/**
 	 * Updates the last 100 messages. Loop in reverse so most recent messages get refreshed first.
+	 * @param {Actor} actor
+	 * @param {Boolean} controlled
+	 * @returns {void}
 	 */
-	updateChatMessagesDelayed() {
+	updateChatMessagesDelayed(actor, controlled) {
 		this.refreshTimeout = null;
-		const messages = game.messages.contents
+		const ID = actor?.token?.id ?? actor?.id;
+
+		if (!controlled) {
+			this.actorId = null;
+			if (this.actorId === ID) return;
+		} else if (this.actorId !== ID) {
+			this.actorId = ID;
+		} else return;
+
+		const { IC, OOC } = CONST.CHAT_MESSAGE_STYLES;
+		game.messages.contents
 			.slice(-CONFIG.ChatMessage.batchSize)
-			.filter((m) => m.visible)
-			.map((m) => game.messages.get(m.id));
-		for (const message of messages) {
-			if (
-				message.style === CONST.CHAT_MESSAGE_STYLES.IC
-				|| (message.style === CONST.CHAT_MESSAGE_STYLES.OOC && message.getFlag("polyglot", "language"))
-			) {
-				ui.chat.updateMessage(message);
-			}
-		}
+			.filter((m) => m.visible && (m.style === IC || (m.style === OOC && m.getFlag("polyglot", "language"))))
+			.forEach((m) => ui.chat.updateMessage(m));
 	}
 
 	getUserLanguages(actors = []) {
@@ -769,13 +787,18 @@ export class Polyglot {
 	static updateActor(actor, data, options, userId) {
 		if (actor.hasPlayerOwner && actor.testUserPermission(game.user, "OWNER")) {
 			this.updateUserLanguages();
-			if (this.settings.enableChatFeatures) this.updateChatMessages();
+			if (this.settings.enableChatFeatures) this.updateChatMessages(actor);
 		}
 	}
 
-	static controlToken() {
+	/**
+	 *
+	 * @param {Token} token
+	 * @param {Boolean} controlled
+	 */
+	static controlToken(token, controlled) {
 		this.updateUserLanguages();
-		if (this.settings.enableChatFeatures) this.updateChatMessages();
+		if (this.settings.enableChatFeatures) this.updateChatMessages(token.actor, controlled);
 	}
 
 	/**
