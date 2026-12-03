@@ -62,17 +62,22 @@ export default class tormenta20LanguageProvider extends LanguageProvider {
 		if (this.replaceLanguages) {
 			CONFIG.T20.idiomas = {};
 		}
-		Object.keys(CONFIG.T20.idiomas).forEach((key) => {
-			const label = CONFIG.T20.idiomas[key];
-			if (label) {
-				langs[key] = {
-					label,
-					font: languagesSetting[key]?.font || this.languages[key]?.font || this.defaultFont,
-					rng: languagesSetting[key]?.rng ?? "default",
-				};
-			}
+		Object.entries(CONFIG.T20.idiomas).forEach(([key, label]) => {
+			langs[key] = {
+				label,
+				font: languagesSetting[key]?.font || this.languages[key]?.font || this.defaultFont,
+				rng: languagesSetting[key]?.rng ?? "default",
+			};
 		});
 		this.languages = langs;
+	}
+
+	addToConfig(key, label) {
+		CONFIG.T20.idiomas[key] = label;
+	}
+
+	removeFromConfig(key) {
+		delete CONFIG.T20.idiomas[key];
 	}
 
 	getUserLanguages(actor) {
