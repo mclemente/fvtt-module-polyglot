@@ -164,9 +164,7 @@ export default class drawSteelLanguageProvider extends LanguageProvider {
 	}
 
 	addToConfig(key, lang) {
-		if (CONFIG.DRAW_STEEL.languages) {
-			CONFIG.DRAW_STEEL.languages[key] = { label: lang };
-		}
+		CONFIG.DRAW_STEEL.languages[key] = { label: lang };
 	}
 
 	removeFromConfig(key) {
