@@ -123,10 +123,14 @@ export class Polyglot {
 		} else return;
 
 		const { IC, OOC } = CONST.CHAT_MESSAGE_STYLES;
+		const wasAtBottom = ui.chat.isAtBottom;
 		game.messages.contents
 			.slice(-CONFIG.ChatMessage.batchSize)
 			.filter((m) => m.visible && (m.style === IC || (m.style === OOC && m.getFlag("polyglot", "language"))))
-			.forEach((m) => ui.chat.updateMessage(m));
+			.map((m) =>
+				Polyglot.renderChatMessageHTML.call(this, m, document.querySelector(`[data-message-id="${m.id}"]`))
+			);
+		if (wasAtBottom) ui.chat.scrollBottom();
 	}
 
 	getUserLanguages(actors = []) {
@@ -535,7 +539,7 @@ export class Polyglot {
 		const li = $(event.currentTarget).parents(".message");
 		const message = Messages.instance.get(li.data("messageId"));
 		message.polyglot_force = !message.polyglot_force;
-		ui.chat.updateMessage(message);
+		Polyglot.renderChatMessageHTML.call(this, message, document.querySelector(`[data-message-id="${message.id}"]`));
 	}
 
 	/**
@@ -852,19 +856,17 @@ export class Polyglot {
 	 *
 	 * @var {Boolean} known				Determines if the actor actually knows the language, rather than being affected by Comprehend Languages or Tongues
 	 */
-	static async renderChatMessageHTML(message, html, data) {
+	static renderChatMessageHTML(message, html, data = {}) {
 		const lang = message.getFlag("polyglot", "language");
 		if (!lang || !message.visible) return;
 
 		if (this.provider.requiresReady && !game.ready) {
-			Hooks.once("polyglot.languageProvider.ready", async () => {
-				await Polyglot.renderChatMessageHTML.call(this, message, html, data);
+			Hooks.once("polyglot.languageProvider.ready", () => {
+				Polyglot.renderChatMessageHTML.call(this, message, html, data);
 			});
 			return;
 		}
-		// Skip for inline rolls
 		if (!this.knownLanguages.size) this.updateUserLanguages();
-		const metadata = html.querySelector(".message-metadata");
 		const language = this.provider.languages?.[lang]?.label || lang;
 		const known = this.isLanguageKnown(lang);
 		const understood = this.isLanguageUnderstood(lang);
@@ -919,6 +921,7 @@ export class Polyglot {
 				button.dataset.tooltipDirection = "LEFT";
 			}
 
+			const metadata = html.querySelector(".message-metadata");
 			const existing = metadata.querySelector(".polyglot-message-language");
 			if (existing) metadata.removeChild(existing);
 
