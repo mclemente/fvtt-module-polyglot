@@ -59,7 +59,6 @@ export default class tormenta20LanguageProvider extends LanguageProvider {
 	async getLanguages() {
 		const languagesSetting = game.settings.get("polyglot", "Languages");
 		const langs = {};
-
 		if (this.replaceLanguages) {
 			CONFIG.T20.idiomas = {};
 		}
