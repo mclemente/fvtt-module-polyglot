@@ -15,10 +15,11 @@ export class Polyglot {
 		this.CustomFontSizes = game.settings.get("polyglot", "CustomFontSizes");
 		CONFIG.fontDefinitions = foundry.utils.mergeObject(CONFIG.fontDefinitions, this.FONTS);
 		this.settings = Object.fromEntries(
-			["RuneRegex", "allowOOC", "checkbox", "enableChatFeatures", "runifyGM"]
+			["RuneRegex", "allowOOC", "checkbox", "display-translated", "enableChatFeatures", "hideTranslation", "runifyGM"]
 				.map((key) => [key, game.settings.get("polyglot", key)])
 		);
 		Object.defineProperty(this.settings, "runeRegex", { get: () => this.settings.RuneRegex });
+		Object.defineProperty(this.settings, "displayTranslated", { get: () => this.settings["display-translated"] });
 	}
 
 	api = {
@@ -844,14 +845,12 @@ export class Polyglot {
 		const language = this.provider.languages?.[lang]?.label || lang;
 		const known = this.isLanguageKnown(lang);
 		const understood = this.isLanguageUnderstood(lang);
-		const isGM = game.user.isGM;
-		const runifyGM = this.settings.runifyGM;
-		const displayTranslated = game.settings.get("polyglot", "display-translated");
-		const hideTranslation = game.settings.get("polyglot", "hideTranslation");
+		const { character, isGM } = game.user;
+		const { displayTranslated, hideTranslation, runifyGM } = this.settings;
 		if (isGM && !runifyGM) message.polyglot_unknown = false;
 		else {
 			message.polyglot_unknown =
-				!this._isTruespeech(lang) && !known && (game.user.character || isGM ? !understood : true);
+				!this._isTruespeech(lang) && !known && (character || isGM ? !understood : true);
 		}
 		const forceTranslation = message.polyglot_force || !message.polyglot_unknown;
 		const messageContent = html.querySelector(".message-content");
