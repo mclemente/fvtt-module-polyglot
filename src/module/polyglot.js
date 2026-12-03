@@ -98,20 +98,22 @@ export class Polyglot {
 	 * Updates the chat messages.
 	 * It has a delay because switching tokens could cause a controlToken(false) then controlToken(true) very fast.
 	 * @param {Actor} actor
-	 * @param {Boolean} controlled
+	 * @param {Boolean} options.controlled
+	 * @param {Boolean} options.skip
 	 */
-	updateChatMessages(actor, controlled = true) {
+	updateChatMessages(actor, { controlled = true, skip = false }) {
 		if (this.refreshTimeout) clearTimeout(this.refreshTimeout);
-		this.refreshTimeout = setTimeout(this.updateChatMessagesDelayed.bind(this, actor, controlled), 50);
+		this.refreshTimeout = setTimeout(this.updateChatMessagesDelayed.bind(this, actor, { controlled, skip }), 50);
 	}
 
 	/**
 	 * Updates the last 100 messages. Loop in reverse so most recent messages get refreshed first.
 	 * @param {Actor} actor
-	 * @param {Boolean} controlled
+	 * @param {Boolean} options.controlled
+	 * @param {Boolean} options.skip
 	 * @returns {void}
 	 */
-	updateChatMessagesDelayed(actor, controlled) {
+	updateChatMessagesDelayed(actor, { controlled = true, skip = false }) {
 		this.refreshTimeout = null;
 		const ID = actor?.token?.id ?? actor?.id;
 
@@ -120,7 +122,7 @@ export class Polyglot {
 			if (this.actorId === ID) return;
 		} else if (this.actorId !== ID) {
 			this.actorId = ID;
-		} else return;
+		} else if (!skip) return;
 
 		const { IC, OOC } = CONST.CHAT_MESSAGE_STYLES;
 		const wasAtBottom = ui.chat.isAtBottom;
@@ -802,16 +804,13 @@ export class Polyglot {
 	 */
 	static controlToken(token, controlled) {
 		this.updateUserLanguages();
-		if (this.settings.enableChatFeatures) this.updateChatMessages(token.actor, controlled);
+		if (this.settings.enableChatFeatures) this.updateChatMessages(token.actor, { controlled });
 	}
 
 	/**
 	 * Updates the languages in the Languages selector and the messages that are readable by the character.
 	 */
 	static updateUser(user, data, options, userId) {
-		if (user.id === userId && data.character !== undefined) {
-			Polyglot.controlToken.call(this);
-		}
 		if (data.flags?.polyglot) {
 			this.provider.getDefaultLanguage();
 		}
