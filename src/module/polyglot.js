@@ -101,7 +101,7 @@ export class Polyglot {
 	 * @param {Boolean} options.controlled
 	 * @param {Boolean} options.skip
 	 */
-	updateChatMessages(actor, { controlled = true, skip = false }) {
+	updateChatMessages(actor, { controlled = true, skip = false } = {}) {
 		if (this.refreshTimeout) clearTimeout(this.refreshTimeout);
 		this.refreshTimeout = setTimeout(this.updateChatMessagesDelayed.bind(this, actor, { controlled, skip }), 50);
 	}
