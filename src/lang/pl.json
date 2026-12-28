@@ -1,54 +1,54 @@
 {
 	"POLYGLOT": {
-		"DefaultAlphabet": "Domyślny Alfabet",
-		"FontSettings": "Ustawienia Czcionek",
-		"LanguageSettings": "Ustawienia Języków",
-		"ChatSettings": "Ustawienia Czatu",
+		"DefaultAlphabet": "Domyślny alfabet",
+		"FontSettings": "Ustawienia czcionek",
+		"LanguageSettings": "Ustawienia języków",
+		"ChatSettings": "Ustawienia czatu",
 		"Languages.title": "Języki",
-		"Languages.hint": "Zmienia alfabety wykorzystywane dla poszczególnych języków. Zresetowanie ustawień będzie wymagało przeładowania.",
+		"Languages.hint": "Zmienia alfabet używany w poszczególnych językach.",
 		"Fonts": "Czcionki",
-		"CustomLanguages.title": "Własne Języki",
-		"CustomLanguages.hint": "Zdefiniuj listę niestandardowych języków, które chcesz dodać do systemu. Muszą one być oddzielone przecinkami lub średnikami.",
-		"ComprehendLanguages.title": "Rozumienie Języków",
-		"ComprehendLanguages.hint": "Ustaw język, którego mówca rozumie wszystkie inne języki, ale nie można nim mówić ani pisać. Aktor będzie mógł czytać wszystkie wiadomości na czacie i tekst w dzienniku.",
-		"Truespeech.title": "Rozumienie Mowy",
-		"Truespeech.hint": "Ustaw język, którego mówca rozumie wszystkie języki mówione (nie może czytać Dzienników) i który jest rozumiany przez wszystkie stworzenia. Aktor będzie mógł czytać wszystkie wiadomości na czacie i pisać wiadomości w języku zrozumiałym dla wszystkich.",
+		"CustomLanguages.title": "Własne języki",
+		"CustomLanguages.hint": "Wpisz języki, które chcesz dodać do systemu. Oddziel ich nazwy przecinkami lub średnikami.",
+		"ComprehendLanguages.title": "Rozumienie języków",
+		"ComprehendLanguages.hint": "Wybierz język, którego znajomość pozwala rozumieć wszystkie inne języki, ale nie pozwala w nich mówić ani pisać. Aktor będzie mógł czytać wszystkie wiadomości na czacie i teksty w dziennikach.",
+		"Truespeech.title": "Dar języków",
+		"Truespeech.hint": "Wybierz język zrozumiały dla wszystkich stworzeń. Jego znajomość pozwala rozumieć wszystkie języki mówione, ale nie daje umiejętności czytania dzienników. Aktor będzie mógł czytać wszystkie wiadomości na czacie i pisać w języku zrozumiałym dla wszystkich.",
 		"JournalHighlight.title": "Krycie podświetlenia (%)",
-		"JournalHighlight.hint": "Określa stopień nieprzezroczystości podświetleń nad czcionkami w dzienniku.",
-		"logographicalFontToggle.title": "Pismo Logograficzne",
-		"logographicalFontToggle.hint": "Zmniejsza rozmiar fraz używających pisma Logograficznego (np. Japoński, Chiński).",
-		"DefaultLanguage.title": "Domyślny Język",
-		"DefaultLanguage.hint": "Nazwa języka wybranego jako domyślny. Pozostaw puste, aby wybrać domyślny język systemu.",
-		"ReplaceLanguages.title": "Usuń Języki Systemowe",
-		"ReplaceLanguages.hint": "Usuwa domyślne języki systemu. Pierwszy język na liście języków niestandardowych staje się nowym językiem domyślnym.",
-		"ScrambleGM.title": "Szyfruj Wiadomości dla MG",
-		"ScrambleGM.hint": "Nie tłumacz języków dla MG (aby określić zrozumienie języka przez żeton, odnieś się koloru ikonki globu).",
-		"enableAllFonts.title": "Dodaj czcionki Foundry do Polyglot",
-		"enableAllFonts.hint": "Dodaje czcionki Foundry, w tym czcionki dodatkowe, do Polyglot.",
-		"RandomizeRunes.title": "Randomizacja Run",
-		"RandomizeRunes.hint": "Określa jaki rodzaj randomizacji używany jest do tworzenia fraz. ⚠️ Opcja \"Brak\" wspiera tylko znaki alfanumeryczne (bez akcentów).",
+		"JournalHighlight.hint": "Określa krycie podświetlenia tekstu w dzienniku.",
+		"logographicalFontToggle.title": "Czcionki logograficzne",
+		"logographicalFontToggle.hint": "Skraca o połowę tekst zapisany czcionkami logograficznymi (np. znakami japońskimi lub chińskimi).",
+		"DefaultLanguage.title": "Domyślny język",
+		"DefaultLanguage.hint": "Podaj nazwę domyślnego języka. Pozostaw pole puste, aby użyć domyślnego języka systemu.",
+		"ReplaceLanguages.title": "Usuń języki systemowe",
+		"ReplaceLanguages.hint": "Usuwa domyślne języki systemu. Pierwszy język na liście „Własne języki” staje się nowym językiem domyślnym.",
+		"ScrambleGM.title": "Koduj wiadomości dla MG",
+		"ScrambleGM.hint": "Nie tłumacz tekstu dla MG (kolor ikony globusa wskazuje, czy postać reprezentowana przez token rozumie dany język).",
+		"enableAllFonts.title": "Dodaj czcionki Foundry do modułu Polyglot",
+		"enableAllFonts.hint": "Udostępnia w module Polyglot czcionki Foundry, w tym czcionki dodatkowe.",
+		"RandomizeRunes.title": "Losuj runy",
+		"RandomizeRunes.hint": "Określa, jakiego generatora liczb losowych użyć do tworzenia tekstu. ⚠️ Opcja „Brak” obsługuje tylko litery i cyfry (bez znaków diakrytycznych).",
 		"RandomizeRunesOptions": {
-			"a": "Domyślna",
+			"a": "Domyślnie",
 			"b": "Unikalne frazy",
 			"c": "Brak"
 		},
-		"ExportFonts.title": "Dodaj czcionki Polyglot do Foundry",
-		"ExportFonts.hint": "Dodaj czcionki Polyglot do funkcji Foundry, takich jak Rysunki.",
-		"DisplayTranslated.title": "Wyświetlaj Tłumaczenia",
-		"DisplayTranslated.hint": "Dla języków, które zostaną przetłumaczone na czacie, wyświetlaj tekst oryginalny oraz tłumaczenie pod spodem.",
-		"HideTranslation.title": "Usuń powiadomienia dla Graczy",
-		"HideTranslation.hint": "Usuwa ikonę \"globu\" oraz tekst \"Przetłumaczono z:\" z wiadomości czatu. Idealne kiedy nie chcesz zdradzać graczom języka, którym się porozumiewasz.",
-		"AllowOOC.title": "Usuwanie wiadomości z czatu niezwiązanych z postacią",
-		"AllowOOC.hint": "Wybierz użytkowników, których wiadomości Out of Character mają być szyfrowane.",
+		"ExportFonts.title": "Dodaj czcionki modułu Polyglot do Foundry",
+		"ExportFonts.hint": "Udostępnij czcionki modułu Polyglot w narzędziach Foundry, np. w rysunkach.",
+		"DisplayTranslated.title": "Wyświetlaj tłumaczenia",
+		"DisplayTranslated.hint": "W przypadku wiadomości tłumaczonych na czacie wyświetlaj tekst oryginalny, a pod nim tłumaczenie.",
+		"HideTranslation.title": "Ukryj oznaczenia języka przed graczami",
+		"HideTranslation.hint": "Ukrywa przed graczami ikonę globusa i napis „Przetłumaczono z” w wiadomościach na czacie. Przydaje się, gdy nie chcesz zdradzać graczom, w jakim języku mówisz.",
+		"AllowOOC.title": "Koduj wiadomości poza postacią",
+		"AllowOOC.hint": "Wybierz, czyje wiadomości wysyłane poza postacią mają być kodowane.",
 		"AllowOOCOptions": {
 			"a": "Wszyscy",
 			"b": "Tylko MG",
-			"c": "Tylko Gracze",
+			"c": "Tylko gracze",
 			"d": "Nikt"
 		},
 		"LanguageProvider": {
-			"name": "Źródło Ustawień Języków",
-			"hint": "Wybierz źródło informacji o językach i alfabetach. Systemy Gry i Moduły mogą dostarczać dodatkowych danych językowych. Poniższe opcje zależą od wybranego w tym miejscu źródła języków. ⚠️ Jeśli źródło zostanie zmienione, konieczne będzie zapisanie i ponowne otwarcie tego okna ustawień.",
+			"name": "Źródło ustawień języków",
+			"hint": "Wybierz źródło informacji o językach i alfabetach. Dodatkowe źródła mogą udostępniać systemy gry i zainstalowane moduły. Dostępne poniżej opcje zależą od wybranego źródła. ⚠️ Po zmianie źródła zapisz ustawienia i otwórz je ponownie.",
 			"choices": {
 				"module": "[Moduł] {name}",
 				"native": "Standardowy",
@@ -59,8 +59,8 @@
 		"TranslatedFrom": "Przetłumaczono z ",
 		"LanguageLabel": "Język",
 		"AlphabetLabel": "Alfabet",
-		"LatinAlphabet": "Alfabet Łaciński",
-		"ToggleRunes": "Przełącz Runy",
+		"LatinAlphabet": "Alfabet łaciński",
+		"ToggleRunes": "Przełącz wyświetlanie run",
 		"Runes": "Runy",
 		"UESRPG.Language": "Język",
 		"Generic": {
@@ -77,32 +77,32 @@
 		"SWADE": {
 			"LanguageSkills": "Język",
 			"AdditionalLanguageStat": {
-				"title": "Klucz statystyk języka",
-				"hint": "Możliwe jest kierowanie na dodatkowy stat (który jest ustawiony w konfiguratorze ustawień SWADE). Należy wprowadzić klucz stat (wielkość liter ma znaczenie). Należy pamiętać, że ustawienie to zastępuje ustawienie {setting}."
+				"title": "Klucz statystyki języka",
+				"hint": "Możesz wskazać dodatkową statystykę zdefiniowaną w konfiguratorze ustawień SWADE. Wpisz jej klucz z zachowaniem wielkości liter. Ta opcja ma pierwszeństwo przed ustawieniem „{setting}”."
 			},
 			"AdditionalLiterateStat": {
-				"title": "Klucz do statystyk umiejętności czytania i pisania",
-				"hint": "Możliwe jest ograniczenie liczby czytanych dzienników poprzez dodanie dodatkowej statystyki. Należy wprowadzić klucz Stat (wielkość liter ma znaczenie). To ustawienie jest niezależne od ustawienia {setting}."
+				"title": "Klucz statystyki piśmienności",
+				"hint": "Możesz uzależnić możliwość czytania dzienników od dodatkowej statystyki. Wpisz jej klucz z zachowaniem wielkości liter. Ta opcja działa niezależnie od ustawienia „{setting}”."
 			}
 		},
 		"WFRP4E": {
 			"LanguageSkills": "Język",
 			"ReadWrite": {
-				"hint": "Nazwa talentu odczytu/zapisu.",
-				"title": "Oczytaj/Zapisz talent",
-				"default": "Odczyt/zapis"
+				"hint": "Nazwa talentu „Czytanie i pisanie”.",
+				"title": "Talent „Czytanie i pisanie”",
+				"default": "Czytanie i pisanie"
 			}
 		},
 		"JournalHighlightColor": {
-			"hint": "Określa kolor podświetlenia czcionek w dzienniku.",
+			"hint": "Określa kolor podświetlenia tekstu w dzienniku.",
 			"title": "Kolor podświetlenia"
 		},
 		"IgnoreJournalFontSize": {
-			"hint": "Ignoruje rozmiar czcionek Polyglot w dziennikach, dzięki czemu mają taki sam rozmiar jak normalny tekst. Przydatne, gdy liczy się dla Ciebie formatowanie dziennika.",
+			"hint": "W dziennikach czcionki modułu Polyglot będą miały taki sam rozmiar jak zwykły tekst. Przydaje się to, gdy chcesz zachować układ tekstu w dzienniku.",
 			"title": "Użyj normalnego rozmiaru czcionki"
 		},
 		"Font": "Czcionka",
-		"FontSize": "Rozmiar Czcionki (%)",
+		"FontSize": "Rozmiar czcionki (%)",
 		"enableAllFonts": {
 			"choices": {
 				"1": "Czcionki pakietu Polyglot",
@@ -112,110 +112,110 @@
 			}
 		},
 		"languageDataPath": {
-			"title": "Ścieżka Języków",
-			"hint": "Jeśli twój system ma języki ustawione w danych aktorów i nie są one poprawnie ładowane, być może używa innej ścieżki danych. Wprowadź ścieżkę danych do właściwego atrybutu (np. actor.system.languages lub actor.system.speak). To ustawienie ma pierwszeństwo przed ustawieniem {setting}."
+			"title": "Ścieżka do danych o językach",
+			"hint": "Jeśli języki zapisane w danych aktorów nie wczytują się poprawnie, system może używać innej ścieżki. Wpisz ścieżkę do właściwego atrybutu (np. actor.system.languages lub actor.system.speak). Ta opcja ma pierwszeństwo przed ustawieniem „{setting}”."
 		},
 		"literacyDataPath": {
-			"title": "Ścieżka danych dotyczących alfabetyzacji",
-			"hint": "To samo, co ustawienie {setting}, ale dla odczytu dzienników. To ustawienie wymaga ustawienia {setting}."
+			"title": "Ścieżka do danych o piśmienności",
+			"hint": "Działa tak jak opcja „{setting}”, ale dotyczy czytania dzienników. Wymaga skonfigurowania opcji „{setting}”."
 		},
 		"RuneRegex": {
-			"title": "Randomizuj tylko alfanumeryczne",
-			"hint": "Sprawia, że randomizacja ignoruje znaki niealfanumeryczne (np. !,.;:?#$\"'). Może to mieć niepożądany efekt wyświetlania niektórych z tych znaków jako kwadrat (□) na niektórych czcionkach."
+			"title": "Losuj tylko litery i cyfry",
+			"hint": "Podczas losowania pomija znaki inne niż litery i cyfry (np. !,.;:?#$\"'). Niektóre czcionki mogą wyświetlać w ich miejscu kwadrat (□)."
 		},
 		"LanguageRegex": {
-			"hint": "Możesz użyć tego, aby zmienić termin wyszukiwany w elementach z \"Language\" na coś innego, na przykład \"Tongue\". To ustawienie jest bardziej przydatne dla osób nie mówiących po angielsku.",
-			"title": "RegEx języka"
+			"hint": "Możesz zmienić słowo wyszukiwane w przedmiotach z „Language” na inne, np. „Język”.",
+			"title": "Wyrażenie regularne dla języków"
 		},
 		"DND5E": {
 			"SpecialLanguages.title": "Zastąp języki specjalne",
-			"SpecialLanguages.hint": "Nazwa języka, który zastąpi \"języki\" np. \"wszystkie języki jakie znał w życiu\".",
+			"SpecialLanguages.hint": "Nazwa języka, który zastąpi określenia takie jak „wszystkie języki znane za życia”.",
 			"TargetedParty": {
 				"title": "Grupa docelowa",
 				"hint": "Jeśli gra ma wielu użytkowników, wskaźnik głośnika może stać się zbyt zatłoczony. Listę można filtrować, ograniczając ją do użytkowników posiadających postacie należące do docelowego aktora grupy."
 			}
 		},
-		"GeneralSettings": "Ustawienia Ogólne",
+		"GeneralSettings": "Ustawienia ogólne",
 		"Omniglot": {
-			"hint": "Ustaw język, którego użytkownik rozumie i zna wszystkie inne języki. Aktor będzie mógł czytać i pisać we wszystkich innych językach, zarówno na czacie, jak i w dziennikach.",
-			"title": "Język Omniglot"
+			"hint": "Wybierz język, którego znajomość pozwala rozumieć wszystkie inne języki i mówić w każdym z nich. Aktor będzie mógł czytać i pisać we wszystkich językach na czacie i w dziennikach.",
+			"title": "Język uniwersalny"
 		},
 		"General": "Ogólne",
-		"AlphabeticOnly": "Tylko alfabetyczne",
+		"AlphabeticOnly": "Tylko litery",
 		"Logographical": "Logograficzny",
-		"GameMasterHasAssignedCharacter": "Jesteś {GM} i masz przypisaną postać. Z tego powodu Polyglot będzie się dziwnie zachowywać. Rozważ usunięcie tej postaci ze swojego użytkownika.",
+		"GameMasterHasAssignedCharacter": "Pełnisz rolę {GM} i masz przypisaną postać. Może to zakłócać działanie modułu Polyglot. Rozważ usunięcie przypisania postaci do swojego konta.",
 		"PF2E": {
-			"replaceLanguages.hint": "Usuwa domyślne języki systemowe. Musisz mieć co najmniej jeden język homebrew ustawiony w menu Homebrew Elements, w przeciwnym razie języki inne niż Common nie zostaną usunięte. Jeśli wyłączyłeś to ustawienie i chcesz przywrócić domyślne ustawienia rzadkości, sprawdź wiki modułu."
+			"replaceLanguages.hint": "Usuwa domyślne języki systemu. Aby usunąć języki inne niż wspólny, dodaj co najmniej jeden własny język w menu „Homebrew Elements”. Jeśli po wyłączeniu tej opcji chcesz przywrócić domyślne ustawienia rzadkości, zajrzyj na wiki modułu."
 		},
 		"KnownLanguages": "Znane",
 		"UnknownLanguages": "Nieznane",
 		"TOURS": {
 			"Main": {
-				"title": "Pierwsze kroki z Polyglot",
-				"desc": "Zrozumienie interakcji Polyglot z interfejsem użytkownika Foundry.",
+				"title": "Pierwsze kroki z modułem Polyglot",
+				"desc": "Poznaj działanie modułu Polyglot w interfejsie Foundry.",
 				"Canvas": {
-					"Title": "Witamy w Polyglot",
-					"Content": "Ta prezentacja poprowadzi cię przez funkcje, które Polyglot dodaje do interfejsu użytkownika i jak współdziałają one z Foundry, a także kilka wskazówek dla nowicjuszy dotyczących wyboru postaci."
+					"Title": "Witamy w module Polyglot",
+					"Content": "Poznasz funkcje, które Polyglot dodaje do interfejsu Foundry, i dowiesz się, jak z nich korzystać. Znajdziesz tu też wskazówki dotyczące wyboru postaci."
 				},
 				"LanguageSelector": {
-					"Title": "Wybór Języka",
-					"Content": "<span class=\"reference\">Wybór Języka</span> to miejsce, w którym możesz wybrać język, w którym chcesz mówić, szyfrując wiadomości wysyłane, gdy jest on aktywny."
+					"Title": "Wybór języka",
+					"Content": "W polu <span class='reference'>Wybór języka</span> wskaż język, w którym chcesz mówić. Dopóki ta funkcja jest włączona, wysyłane wiadomości będą kodowane."
 				},
 				"LanguageSelectorCheckbox": {
 					"Title": "Pole Wyboru Języka",
 					"Content": "<span class=\"reference\">Pole Wyboru</span> przełącza szyfrowanie. Każdy użytkownik, który odznaczy to pole, będzie mówił tak, jakby moduł był wyłączony."
 				},
 				"LanguageSelectorSelect": {
-					"Title": "Rozwijane Menu Wyboru Języka",
-					"Content": "<span class='reference'>Menu Rozwijane</span> zawiera wszystkie języki w twoim świecie.<br>W zależności od systemu gry, języki mogą być już ustawione, podczas gdy w innych systemach gry może być konieczne skonfigurowanie ich w <span class='reference'>Ustawieniach Gry</span>.<br>Wyświetli języki pomiędzy tymi znanymi i nieznanymi przez aktorów graczy."
+					"Title": "Lista rozwijana wyboru języka",
+					"Content": "Na <span class='reference'>liście rozwijanej</span> znajdziesz wszystkie języki w tym świecie.<br>Niektóre systemy gry udostępniają gotową listę języków. W innych trzeba je skonfigurować w <span class='reference'>ustawieniach gry</span>.<br>Lista dzieli języki na znane i nieznane postaciom graczy."
 				},
 				"LanguageSelectorPips": {
-					"Title": "Paski Wyboru Języka",
-					"Content": "<span class=\"reference\">Paski Wyboru Języka</span>, podobne do tych wyświetlanych na liście graczy, będzie wyświetlany tuż obok znanych języków dla każdego gracza, który ma co najmniej jednego aktora, który go rozumie. Najechanie kursorem na Pasek spowoduje wyświetlenie nazwy użytkownika i listy aktorów zapewniających dostęp do danego języka."
+					"Title": "Znaczniki graczy na liście języków",
+					"Content": "Obok języka pojawi się <span class='reference'>znacznik</span> każdego gracza, którego przynajmniej jedna postać rozumie ten język. Znaczniki przypominają te z listy graczy. Najedź na znacznik, aby zobaczyć nazwę użytkownika i listę postaci znających dany język."
 				},
 				"ChatMessage": {
-					"Title": "Wiadomości Czatu",
-					"Content": "Tak wygląda wiadomość, która korzysta z Polyglot."
+					"Title": "Wiadomości na czacie",
+					"Content": "Tak wygląda wiadomość wysłana z użyciem modułu Polyglot."
 				},
 				"ChatMessageScrambled": {
-					"Title": "Zakodowany Tekst",
+					"Title": "Zakodowany tekst",
 					"Content": "To właśnie widzą gracze, którzy nie rozumieją języka wiadomości."
 				},
 				"ChatMessageTranslation": {
-					"Title": "Przetłumaczony Tekst",
-					"Content": "To jest to, co widzą gracze, którzy rozumieją język wiadomości.<br>Istnieje ustawienie wyłączające wyświetlanie zakodowanego tekstu graczom, którzy go rozumieją. Najechanie kursorem na to ustawienie spowoduje wyświetlenie nazwy języka."
+					"Title": "Przetłumaczony tekst",
+					"Content": "Taki tekst widzą gracze, którzy rozumieją język wiadomości.<br>W ustawieniach możesz ukryć przed nimi zakodowany tekst. Po najechaniu kursorem na tekst pojawi się nazwa języka."
 				},
 				"ChatMessageGlobe": {
 					"Title": "Globus",
-					"Content": "Ten globus może mieć 3 kolory: <ul><li><span style=\"color: green\">Zielony</span> dla znanych języków. Najechanie na niego spowoduje wyświetlenie nazwy języka.</li><li><span style=\"color: blue\"> Niebieski</span> dla języków, które można odczytać, ale gracz nie będzie miał pojęcia, który to język.<li><span style=\"color: red\">Czerwony</span> dla nieznanych języków.</li></li></ul>"
+					"Content": "Kolor globusa wskazuje znajomość języka: <ul><li><span style=\"color: green\">Zielony</span> oznacza znany język. Najedź na ikonę, aby zobaczyć jego nazwę.</li><li><span style=\"color: blue\">Niebieski</span> oznacza, że gracz może odczytać wiadomość, ale nie rozpoznaje języka.<li><span style=\"color: red\">Czerwony</span> oznacza nieznany język.</li></li></ul>"
 				},
 				"ChatMessageEnding": {
-					"Title": "Ustawienia Wiadomości Czatu",
-					"Content": "Pamiętaj, aby sprawdzić ustawienia modułu, gdzie możesz wprowadzić zmiany w sposobie wyświetlania wiadomości czatu.<br>Jest pewna szczególna rzecz dotycząca Foundry i wiadomości czatu, która jest związana z <span class='reference'>Konfiguracją Użytkownika</span>."
+					"Title": "Ustawienia wiadomości na czacie",
+					"Content": "W ustawieniach modułu możesz zmienić sposób wyświetlania wiadomości na czacie.<br>Na działanie czatu w Foundry wpływa też <span class='reference'>konfiguracja użytkownika</span>."
 				},
 				"PlayersList": {
-					"Title": "Lista Graczy",
-					"Content": "Podczas gdy sam Polyglot nie zmienia niczego z tym związanego, powinieneś być świadomy zachowania Core Foundry związanego z <span class='reference'>Konfiguracją Użytkownika</span> . Możesz ją otworzyć samodzielnie, klikając prawym przyciskiem myszy nazwę użytkownika na tej liście tutaj."
+					"Title": "Lista graczy",
+					"Content": "Polyglot nie zmienia działania listy graczy. Warto jednak wiedzieć, jak działa <span class='reference'>konfiguracja użytkownika</span> w samym Foundry. Aby ją otworzyć, kliknij prawym przyciskiem myszy nazwę użytkownika na liście."
 				},
 				"UserConfig": {
-					"Title": "Konfiguracja Użytkownika",
-					"Content": "Ta konfiguracja otwiera się dla użytkowników za każdym razem, gdy wczytują świat, jeśli nie mają <span class='reference'>wybranej postaci</span>."
+					"Title": "Konfiguracja użytkownika",
+					"Content": "Gdy użytkownicy bez uprawnień MG nie mają <span class='reference'>wybranej postaci</span>, okno konfiguracji otwiera się przy każdym wejściu do świata gry."
 				},
 				"UserConfigSelectCharacter": {
-					"Title": "Wybierz Postać",
-					"Content": "Jako MG nigdy nie powinieneś mieć wybranej postaci, ponieważ spowoduje to, że wiadomości będą wysyłane jako ta postać, jeśli kiedykolwiek będzie obecna na scenie.<br>Dla graczy upewnij się, że wybrali swoją główną postać; w przeciwnym razie ich wiadomości będą zawsze wysyłane jako gracz zamiast ich postaci i nie będą mogli czytać wiadomości w językach, które rozumie ich postać, chyba że jej token jest obecny na płótnie.<br>Możesz stwierdzić, czy gracz wybrał postać, jeśli po jego imieniu na liście graczy znajduje się imię postaci.<br>To jest zachowanie Core Foundry, Polyglot tylko je naśladuje."
+					"Title": "Wybierz postać",
+					"Content": "Jako MG nie przypisuj sobie postaci. Gdy pojawi się ona na scenie, Foundry będzie wysyłać wiadomości w jej imieniu.<br>Upewnij się, że każdy gracz wybrał swoją główną postać. Bez tego wiadomości będą podpisane nazwą gracza, a języki znane postaci będą dla niego zrozumiałe tylko wtedy, gdy jej token jest na planszy.<br>Jeśli gracz wybrał postać, na liście graczy obok jego nazwy zobaczysz imię postaci.<br>Tak działa samo Foundry, a Polyglot stosuje te same zasady."
 				},
 				"ActorOwnership": {
-					"Title": "Własność Aktora",
-					"Content": "Co do Własności Aktora, jeśli nadasz graczowi uprawnienie \"Właściciel\" lub \"Obserwator\" do aktora, gracz ten będzie mógł odczytywać i zapisywać wiadomości jako ten aktor, jeśli jego token jest obecny na scenie. Jeśli istnieje więcej niż jeden token, wybranie tokena na płótnie zmieni aktora gracza.<br>Jest to również zachowanie Core Foundry, Polyglot tylko je naśladuje."
+					"Title": "Uprawnienia do aktora",
+					"Content": "Gracz z uprawnieniami „Właściciel” lub „Obserwator” może czytać i pisać wiadomości w imieniu danego aktora, gdy jego token jest na planszy. Jeśli tokenów jest kilka, gracz może zmienić aktywnego aktora, zaznaczając odpowiedni token.<br>Tak działa samo Foundry, a Polyglot stosuje te same zasady."
 				},
 				"End": {
 					"Title": "Zakończenie",
-					"Content": "Na tym kończy się ta wycieczka. Mam nadzieję, że rozwiało to pewne wątpliwości dotyczące interakcji Polyglota z zachowaniem Core Foundry.<br>Jeśli chcesz bardziej zagłębić się w moduł, sprawdź jego ustawienia w <span class=\"reference\">Ustawieniach Gry</span>.<br>Jeśli to nadal okaże się niewystarczające, spróbuj sprawdzić <a class=\"hyperlink\" href=\"https://github.com/mclemente/fvtt-module-polyglot/wiki\" target=\"_blank\" rel=\"nofollow noopener\"> wiki modułu</a>, aby uzyskać więcej informacji."
+					"Content": "To już koniec prezentacji. Mam nadzieję, że wiesz już, jak Polyglot współpracuje z Foundry.<br>Więcej opcji modułu znajdziesz w <span class='reference'>ustawieniach gry</span>.<br>Jeśli potrzebujesz dodatkowych informacji, zajrzyj na <a class=\"hyperlink\" href=\"https://github.com/mclemente/fvtt-module-polyglot/wiki\" target=\"_blank\" rel=\"nofollow noopener\">wiki modułu</a>."
 				},
 				"LanguageSelectorSelect2": {
 					"Title": "Lista rozwijana wyboru języka",
-					"Content": "Kliknięcie prawym przyciskiem myszy na <span class='reference'>Listę rozwijalną</span> powoduje przełączenie szyfrowania, umożliwiając użytkownikom mówienie tak, jakby moduł był wyłączony."
+					"Content": "Kliknij prawym przyciskiem myszy <span class='reference'>listę rozwijaną</span>, aby włączyć lub wyłączyć kodowanie. Po jego wyłączeniu możesz pisać tak, jak przy wyłączonym module."
 				}
 			}
 		},
@@ -224,14 +224,18 @@
 			"title": "Wyświetl pole wyboru"
 		},
 		"LiteracyRegex": {
-			"hint": "To samo co Language Regex, ale dla języków pisanych.",
-			"title": "Literacki RegEx"
+			"hint": "Działa tak jak wyrażenie regularne dla języków, ale dotyczy języków pisanych.",
+			"title": "Wyrażenie regularne dla piśmienności"
 		},
 		"EnableChatFeatures": {
 			"title": "Włącz funkcje czatu",
-			"hint": "Włącza wszystkie funkcje czatu, takie jak wybór języka w czacie i kodowanie wiadomości."
+			"hint": "Włącza wszystkie funkcje czatu, w tym wybór języka i kodowanie wiadomości."
 		},
-		"SpeakingIn": "Mówi w języku {language}",
-		"RightClickToEnable": "Kliknij prawym przyciskiem myszy, aby włączyć"
+		"SpeakingIn": "Język wypowiedzi: {language}",
+		"RightClickToEnable": "Kliknij prawym przyciskiem myszy, aby włączyć",
+		"useLiteracy": {
+			"hint": "Pozwala czytać wpisy w dzienniku tylko postaciom, które potrafią czytać w danym języku.",
+			"title": "Uwzględniaj umiejętność czytania"
+		}
 	}
 }
