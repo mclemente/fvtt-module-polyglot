@@ -81,6 +81,11 @@
 			"lang": "cn",
 			"name": "中文",
 			"path": "lang/zh_Hans.json"
+		},
+		{
+			"lang": "tr",
+			"name": "Türkçe",
+			"path": "lang/tr.json"
 		}
 	],
 	"url": "This is auto replaced",
